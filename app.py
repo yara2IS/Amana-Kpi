@@ -552,14 +552,14 @@ if st.session_state.page == 'admin':
             view_option = st.selectbox("اختر", ["الركائز", "المؤشرات", "القياسات"])
             
             if view_option == "الركائز":
-                data = conn.execute("SELECT * FROM pillars").fetchall()
-                df_view = pd.DataFrame(data, columns=['id', 'الاسم', 'النوع'])
+                data = conn.execute("SELECT id, name, pillar_type FROM pillars").fetchall()
+                df_view = pd.DataFrame(data, columns=['id', 'الاسم', 'النوع']) if data else pd.DataFrame()
             elif view_option == "المؤشرات":
                 data = conn.execute("SELECT i.id, p.name, i.name, i.unit FROM indicators i JOIN pillars p ON i.pillar_id = p.id").fetchall()
-                df_view = pd.DataFrame(data, columns=['id', 'الركيزة', 'المؤشر', 'الوحدة'])
+                df_view = pd.DataFrame(data, columns=['id', 'الركيزة', 'المؤشر', 'الوحدة']) if data else pd.DataFrame()
             else:
                 data = conn.execute("SELECT m.id, i.name, m.year, m.quarter, m.actual_value, m.target_value FROM measurements m JOIN indicators i ON m.indicator_id = i.id ORDER BY m.year DESC").fetchall()
-                df_view = pd.DataFrame(data, columns=['id', 'المؤشر', 'السنة', 'الربع', 'الفعلي', 'المستهدف'])
+                df_view = pd.DataFrame(data, columns=['id', 'المؤشر', 'السنة', 'الربع', 'الفعلي', 'المستهدف']) if data else pd.DataFrame()
             
             if len(df_view) > 0:
                 st.dataframe(df_view, use_container_width=True)
