@@ -11,7 +11,7 @@ import os
 # إعداد الصفحة
 st.set_page_config(
     page_title="لوحة مؤشرات الأداء",
-    page_icon="📊",
+    page_icon="LOGOS-01",
     layout="wide",
     initial_sidebar_state="expanded"
 )
